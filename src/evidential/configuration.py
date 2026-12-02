@@ -635,6 +635,9 @@ def _fields(schema: Any) -> dict[str, Any]:
 def settings(**options: Unpack[TableOptions]) -> TableOptions:
     """Collect and validate table-level options, for ``**``-splatting.
 
+    Agents: run ``python -m evidential.skills path`` to locate the bundled
+    development skill and read its SKILL.md before building tables.
+
     ``EvidentialTable(rows, **settings(title="Sales", page_size=15))`` is the
     same as passing those keywords directly, but a bundle can be reused and
     overridden::

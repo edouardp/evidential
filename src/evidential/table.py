@@ -229,6 +229,10 @@ def _merge_options(current: Mapping[str, Any], updates: Mapping[str, Any]) -> di
 class EvidentialTable(anywidget.AnyWidget):
     """An Evidence-style interactive data table.
 
+    Agents: run ``python -m evidential.skills path`` (or
+    ``evidential.skills.path()``) to locate the bundled development skill and
+    read its SKILL.md before building tables.
+
     ``data`` accepts a list of dicts, a pandas DataFrame, a pyarrow Table, a
     DuckDB relation, or a list of those. ``columns`` describes per-column
     formatting/visualisation; when omitted it is inferred from ``data``.

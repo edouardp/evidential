@@ -63,6 +63,10 @@ class _Category:
 class DimensionGrid(anywidget.AnyWidget):
     """Horizontal category slicers with cross-filtered aggregate bars.
 
+    Agents: run ``python -m evidential.skills path`` (or
+    ``evidential.skills.path()``) to locate the bundled development skill and
+    read its SKILL.md before building tables.
+
     Search and scrolling are local to each dimension. Selection is OR within
     a dimension and AND across dimensions. Each facet excludes its own filter
     so alternative categories remain available. Only aggregate categories and

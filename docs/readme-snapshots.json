@@ -34,11 +34,11 @@
     "src/evidential/_text_style.py": "99f38816be21786b8d72e4f19ed1a2a63ee5e4db15f536774ed29f9f9482d005",
     "src/evidential/aggregations.py": "955c1f24979573291a3815bb9afa3dffcd32338cbf73668b724a08aaf8c843e9",
     "src/evidential/client.py": "f9cc985896d85ead582e731af60354cd2db75c1b2b52428d493484f27ba84146",
-    "src/evidential/col.py": "1d827527ab6319f5590f1dfef787eabe23a28ab8b2dd37ff4e5257fea16f456d",
+    "src/evidential/col.py": "3a7adfcf9e7a1a907d308ee27d0d23596cc4c85b25d6dfefecff984f563f3354",
     "src/evidential/color.py": "51a964ab798520717c2e03f282b125460008acfc0ece66eab8edd94b0ddd1c0b",
-    "src/evidential/configuration.py": "7fdcc4147c96528e64893931cc8a8cb696ab7d033492aa7ed189a97fa7ece5a4",
+    "src/evidential/configuration.py": "3e50d4a300ccbf731c92ca690e2828e9abd611d835f10bb917ddeb9cb2725647",
     "src/evidential/data.py": "b47ee55fbb1c45f45937c51214cdd920efd7f3a00c3ad166d261df334be8230f",
-    "src/evidential/dimension.py": "d330d2597ddd086baa8778fc950f833cc2b8e5b42fc21c488844d85386de4d7c",
+    "src/evidential/dimension.py": "37cc96d45563ca8dab23922eb3a01bd8e1c59015121da4f50fc6959b6c515d78",
     "src/evidential/domain.py": "9e607e105122cffb1a6cc4de27adb15bdc3f73af1184b3506302cb908bf34ba9",
     "src/evidential/duck.py": "fed7bbdc25492a8457ca7b1ba4903dacacf9cb2643a789f2c66d018b8449c8b3",
     "src/evidential/label.py": "7ca27ed5d2fbfa06b417b05825836f593194b3cc30042be956d5a1c9f61ecb10",
@@ -55,7 +55,7 @@
     "src/evidential/static/dimension-grid.js": "4076982e2be747e7e2c0a645661552141aad7028020d738eb87186bcfda1c733",
     "src/evidential/static/table.css": "c0caf2b466ec35c565651edd73eab35b9c0fb3abcfbb9f04919f3fe1b7bcbd87",
     "src/evidential/static/table.js": "0a685c5b72fe6c612703c9f9d3550f13d19659a61792e9cc886a92f194672e8b",
-    "src/evidential/table.py": "f6b14ba83432acecfda6cfbbc7a0f810534fbaf01933f4c7e61bffd84d028263",
+    "src/evidential/table.py": "bc6119f7c4ae8526083fb4249ee62dc32c82f7a9526b493d04e2d1e880f73de1",
     "uv.lock": "a9765a9880d18a664429527f13956b4f4e4b7100252f4cc84904eeb036be885f"
   },
   "images": {
@@ -122,17 +122,17 @@
     "docs/api/images/prior-period-comparison.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "prior_comparison",
-      "sha256": "9f060e56414a6fef5bade61beb9ba328863ca8bc1c927513a615d46679eaa02e"
+      "sha256": "369df5df0864b1b2d1bad4f4e22acc8c951d3ee8252573b70852f8315f654503"
     },
     "docs/api/images/rules.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "rules",
-      "sha256": "aaaf731733383e998a500b8360a279fc49d8760c89a1b5052eb0b18d42ec72e7"
+      "sha256": "2f39652d1530a3dbdc7a5ed85f0b84fc900bc31c70644d90481760f3f88195a9"
     },
     "docs/api/images/top-items-by-sales.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "ad_hoc_query",
-      "sha256": "1fd9c055df131c5ae4c098db1c47c6ec9d0c485b17807eb03c2810068c08aa61"
+      "sha256": "4223af26ae1741c374691985f9544d80f1324a10bb3d751819602ea96dd43a31"
     },
     "docs/preview.png": {
       "notebook": "notebooks/49_api_screenshots.py",
@@ -172,7 +172,7 @@
     "docs/img/graphics/point-overlaps.png": {
       "notebook": "notebooks/50_graphics_gallery.py",
       "cell": "graphic_point_overlaps",
-      "sha256": "962f82d65142a12d275b475329d49bd825e872f5ea93a6c999dac11d3f3c03e0"
+      "sha256": "c1aea6b144032a7b5050b06269643d4d4c5eb27aedad9342bbff7fea60b6d50c"
     },
     "docs/img/graphics/boxplot.png": {
       "notebook": "notebooks/50_graphics_gallery.py",
@@ -272,7 +272,7 @@
     "docs/img/studio-table.png": {
       "notebook": "notebooks/21_studio_dashboard.py",
       "cell": "revenue_table",
-      "sha256": "4eed8ae2ee693d6c00213acb0f2426aa2d77cf5d28fbe012cd03700050cdcc96"
+      "sha256": "8789f4e008493122a61408446e60697d175ea37456028a642111c4e97b5fc8b8"
     },
     "docs/img/layouts/simple.png": {
       "notebook": "notebooks/51_table_layouts.py",

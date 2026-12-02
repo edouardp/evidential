@@ -1,5 +1,8 @@
 """The ``col`` namespace: the entry points of the column fluent chain.
 
+Agents: run ``python -m evidential.skills path`` to locate the bundled
+development skill and read its SKILL.md before building tables.
+
 Only column *kinds* live here, so completion on ``col.`` shows exactly what you
 can build a column from and nothing else::
 

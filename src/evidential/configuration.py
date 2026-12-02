@@ -259,6 +259,9 @@ class SparklineOptions(MarkerOptions, total=False):
     x: str | None
     y: str | None
     color: str | None
+    color_column: str | None
+    color_by: str | None
+    colors: Mapping[str, str] | None
     fit_to_data: bool | None
     #: Horizontal reference and area/bar origin; included in inferred bounds.
     reference: float | None
@@ -268,7 +271,7 @@ class SparklineOptions(MarkerOptions, total=False):
     height: float | None
     #: Draw a marker at every point (also for line/area), or just at the ends.
     markers: bool | Literal["ends"] | None
-    #: A colour for the markers (a per-point ``color`` key on the data wins).
+    #: A fallback for visible markers when the observation supplies no colour.
     marker_color: str | None
     #: Split an area fill at the zero baseline into positive/negative colours.
     signed: bool | None

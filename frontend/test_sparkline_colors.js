@@ -6,6 +6,7 @@ import { sparklineColorScale, prepareSparklineScales } from "./src/sparkline-col
 import { inspectionData } from "./src/tooltips.js";
 import { RowPipeline } from "./src/derived.js";
 import { buildColorVizScale, calculateColorStyles, getColorForValue } from "./src/color.js";
+import { themeColors } from "./src/theme.js";
 
 const dom = new JSDOM("<!doctype html><body></body>");
 global.document = dom.window.document;
@@ -14,6 +15,85 @@ const colors = {color_scale: ["#ff0000", "#808080", "#0000ff"], min: -4, max: 8,
 const column = (type, overrides = {}) => ({name: "series", viz: "sparkline", type: "array",
   sparkline_options: {type, width: 100, height: 30}, color_options: colors, ...overrides});
 const values = [-4, 0, 8];
+
+test("sibling colors follow original slots and override the gradient after explicit colors", () => {
+  const history = [{x: "a", y: -4, color: "#a855f7"}, null, ["c", 0], ["d", 8]];
+  const bound = ["black", "green", " tab:blue "];
+  for (const type of ["bar", "points", "change", "line", "area"]) {
+    const col = column(type, {sparkline_options: {type, color_column: "paint", markers: true}});
+    const svg = renderSparkline(col, history, null, null, bound);
+    const marks = [...svg.querySelectorAll(["bar", "change"].includes(type) ? "rect" : "circle")];
+    assert.deepEqual(marks.map(mark => inspectionData(mark).color), ["#a855f7", "#1f77b4", "#0000ff"]);
+    const fills = marks.map(mark => mark.getAttribute("fill"));
+    assert.deepEqual(fills.slice(0, 2), ["#a855f7", "#1f77b4"]);
+    if (type === "bar") assert.match(fills[2], /^url\(#/);
+    else assert.equal(fills[2], "#0000ff");
+    if (["line", "area"].includes(type)) {
+      assert.ok([...svg.querySelectorAll("polyline, polygon")].every(mark =>
+        /^url\(#/.test(mark.getAttribute(mark.tagName === "polyline" ? "stroke" : "fill"))));
+    }
+  }
+});
+
+test("change deltas take colors from the observation ending each comparison", () => {
+  const col = column("change", {sparkline_options: {type: "change", delta: true, color_column: "paint"}});
+  const svg = renderSparkline(col, [1, 2, null, 6, 4], null, null, ["gray", "red", null, "black", "blue"]);
+  assert.deepEqual([...svg.querySelectorAll("rect")].map(mark => [mark.getAttribute("fill"), inspectionData(mark).value]),
+    [["red", "1"], ["blue", "-2"]]);
+});
+
+test("category matches use own string keys, and other fields remain inspectable", () => {
+  const col = column("bar", {color_options: {}, sparkline_options: {
+    type: "bar", color_by: "outcome", colors: {passed: "tab:blue", failed: "red", "1": "orange"}, color: "gray",
+  }});
+  const history = [
+    {x: "a", y: 3, outcome: "passed", count: 3, online: true},
+    {outcome: "failed", count: 2, color: "purple"},
+    {outcome: "1", count: 5},
+    {outcome: "constructor", count: 1},
+    {outcome: 1, count: 6},
+    {count: 4},
+    [6, 2],
+  ];
+  const svg = renderSparkline(col, history);
+  const marks = [...svg.querySelectorAll("rect")];
+  const fills = ["#1f77b4", "purple", "orange", "gray", "gray", "gray", "gray"];
+  assert.deepEqual(marks.map(mark => mark.getAttribute("fill")), fills);
+  assert.deepEqual(marks.map(mark => inspectionData(mark).color), fills);
+  assert.deepEqual(inspectionData(marks[0]).details, [
+    {name: "Outcome", value: "passed"}, {name: "Count", value: "3"}, {name: "Online", value: "true"},
+  ]);
+  assert.equal(inspectionData(marks[1]).name, "1");
+  assert.equal(inspectionData(marks[2]).value, "5");
+});
+
+test("bound colors override visible marker defaults and leave the line and area paint alone", () => {
+  for (const type of ["line", "area"]) {
+    const col = column(type, {color_options: {}, sparkline_options: {
+      type, markers: "ends", color_column: "paint", marker_color: "black",
+    }});
+    const svg = renderSparkline(col, [1, 2, 3], null, null, ["red", "blue", " "]);
+    const dots = [...svg.querySelectorAll("circle")];
+    assert.deepEqual(dots.map(dot => dot.getAttribute("fill")), ["red", "transparent", "black"]);
+    assert.match(inspectionData(dots[1]).color, /--et-accent/);
+    assert.deepEqual([inspectionData(dots[0]).color, inspectionData(dots[2]).color], ["red", "black"]);
+    assert.match(svg.querySelector("polyline").getAttribute("stroke"), /--et-accent/);
+  }
+});
+
+test("category and sibling colors use theme resolution once", () => {
+  const theme = themeColors("dark", {adapt_colors: true});
+  const categorical = theme.compile(column("points", {sparkline_options: {
+    type: "points", color_by: "result", colors: {ok: "fixed:#0000ff"},
+  }}));
+  const categoryDot = renderSparkline(categorical, [{y: 0, result: "ok"}]).querySelector("circle");
+  assert.equal(categoryDot.getAttribute("fill"), "#0000ff");
+  const bound = theme.compile(column("points"));
+  const dots = [...renderSparkline(bound, values, null, null, ["theme:accent", null, 23, "orange"]).querySelectorAll("circle")];
+  assert.equal(dots[0].getAttribute("fill"), theme.tokens.accent);
+  assert.equal(dots[1].getAttribute("fill"), sparklineColorScale(bound)(0));
+  assert.equal(dots[2].getAttribute("fill"), sparklineColorScale(bound)(8));
+});
 
 test("bars paint in y space while points sample y; observation overrides and tooltip swatches remain exact", () => {
   for (const type of ["bar", "points", "change"]) {

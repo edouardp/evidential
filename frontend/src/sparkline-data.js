@@ -18,9 +18,11 @@ export function sparklinePoints(value, opts) {
       y = numeric(item[1]);
     } else if (typeof item === "object") {
       const keys = Object.keys(item);
-      const yField = yKey || ["y", "value"].find(key => key in item) || keys.find((key) => _isNumeric(item[key]));
+      const yField = yKey || ["y", "value"].find(key => key in item)
+        || keys.find(key => key !== opts.color_by && _isNumeric(item[key]));
       const xField =
-        xKey || ["x", "date"].find(key => key in item) || keys.find((key) => key !== yField && key !== "color" && !_isNumeric(item[key]));
+        xKey || ["x", "date"].find(key => key in item)
+        || keys.find(key => key !== yField && key !== "color" && key !== opts.color_by && !_isNumeric(item[key]));
       x = xField ? item[xField] : index;
       y = numeric(yField ? item[yField] : null);
     } else {

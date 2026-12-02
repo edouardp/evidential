@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 from ._color import normalize_value_colors
@@ -16,10 +16,32 @@ def _validate_marker_kind(spec: Mapping[str, Any]) -> None:
         raise ValueError("sparkline shape, angle and outline apply to points or line/area markers")
 
 
+def _normalize_observation_colors(spec: dict[str, Any]) -> None:
+    color = spec.get("color", "")
+    if color.startswith("@"):
+        if "color_column" in spec:
+            raise ValueError("sparkline color='@column' already specifies color_column")
+        spec["color_column"] = spec.pop("color")[1:]
+    if "color_column" in spec:
+        if not spec["color_column"].strip():
+            raise ValueError("sparkline color binding needs a column name after '@'")
+        if "color" in spec or "color_by" in spec or "colors" in spec:
+            raise ValueError("sparkline color binding is mutually exclusive with solid color and category mapping")
+    if ("color_by" in spec) != ("colors" in spec):
+        raise ValueError("sparkline color_by and colors must be supplied together")
+    if "colors" in spec:
+        if not spec["color_by"].strip():
+            raise ValueError("sparkline color_by needs an observation field name")
+        if not spec["colors"] or any(not color.strip() for color in spec["colors"].values()):
+            raise ValueError("sparkline colors needs a nonempty map of nonblank colors")
+        spec["colors"] = {category: color.strip() for category, color in spec["colors"].items()}
+
+
 def normalize_sparkline_options(options: Mapping[str, Any]) -> dict[str, Any]:
     """Validate change thresholds and palettes without changing caller-owned data."""
     spec = normalize_marker_options({key: value for key, value in options.items() if value is not None})
     validate_options(spec, SparklineOptions, "column.sparkline_options")
+    _normalize_observation_colors(spec)
     if "reference_color" in spec and "reference" not in spec:
         raise ValueError("sparkline reference_color requires reference")
     _validate_marker_kind(spec)
@@ -69,6 +91,26 @@ def normalize_sparkline_options(options: Mapping[str, Any]) -> dict[str, Any]:
     if change and any(spec.get(name) for name in ("markers", "marker_color", "signed", "fit_to_data")):
         raise ValueError("change sparklines use fixed rectangles; markers, signed and fit_to_data do not apply")
     return spec
+
+
+def validate_sparkline_color_arrays(columns: Sequence[Mapping[str, Any]], rows: Sequence[Mapping[str, Any]]) -> None:
+    """Check positional bindings where the display rows provide both values."""
+    for column in columns:
+        binding = (column.get("sparkline_options") or {}).get("color_column")
+        if column.get("viz") != "sparkline" or not binding:
+            continue
+        name = column["name"]
+        for index, row in enumerate(rows, start=1):
+            observations, colors = row.get(name), row.get(binding)
+            if not isinstance(observations, list) or colors is None:
+                continue
+            if not isinstance(colors, list):
+                raise TypeError(f"Sparkline {name!r} expects color column {binding!r} to be an array on row {index}")
+            if len(colors) != len(observations):
+                raise ValueError(
+                    f"Sparkline {name!r} has {len(observations)} observations but color column {binding!r} "
+                    f"has {len(colors)} entries on row {index}"
+                )
 
 
 def normalize_sparkline_colors(options: Mapping[str, Any], colors: Mapping[str, Any]) -> dict[str, Any]:

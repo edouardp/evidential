@@ -5,20 +5,31 @@ import { observationTooltip, tooltipValue } from "./tooltip-data.js";
 import { numeric } from "./mark-data.js";
 import { sparklinePoints } from "./sparkline-data.js";
 import { renderChangeSparkline } from "./change-sparkline.js";
-import { observationColor, resolveColor } from "./color.js";
+import { dataColor, observationColor, resolveColor } from "./color.js";
 import { sparklineColorScale } from "./sparkline-colors.js";
 import { verticalGradient } from "./sparkline-gradient.js";
 
 export { sparklinePoints } from "./sparkline-data.js";
 
-export function renderSparkline(col, value, preparedColor, sharedRange) {
+function boundObservationColor(source, opts, color) {
+  if (opts.colors && source && typeof source === "object" && !Array.isArray(source)) {
+    const category = source[opts.color_by];
+    if (typeof category === "string" && Object.hasOwn(opts.colors, category)) return resolveColor(opts.colors[category]);
+  }
+  return typeof color === "string" && color.trim() ? dataColor(color.trim(), opts) : null;
+}
+
+export function renderSparkline(col, value, preparedColor, sharedRange, colorArray) {
   const opts = col.sparkline_options || {};
   const points = sparklinePoints(value, opts);
   const present = points.filter(point => point[1] != null);
   if (!present.length) return h("span", { class: "et-null" }, "–");
 
   const lookup = preparedColor || sparklineColorScale(col, present.map(point => point[1]), sharedRange);
-  if (opts.type === "change") return renderChangeSparkline(points, opts, lookup);
+  const boundColors = Array.isArray(colorArray) ? colorArray : [];
+  const perObservation = (source, index) => observationColor(source, opts)
+    || boundObservationColor(source, opts, boundColors[index]);
+  if (opts.type === "change") return renderChangeSparkline(points, opts, lookup, perObservation);
 
   const width = opts.width || 64;
   const height = opts.height || 18;
@@ -51,10 +62,11 @@ export function renderSparkline(col, value, preparedColor, sharedRange) {
     y: y == null ? null : pad + (height - pad * 2) * (1 - (y - min) / span),
     raw: [x, y],
     source,
+    color: y == null ? null : perObservation(source, index),
   }));
 
   const color = resolveColor(opts.color) || "var(--et-accent, #2563eb)";
-  const pointColor = point => observationColor(point.source, opts) || lookup?.(point.raw[1]) || color;
+  const pointColor = point => point.color || lookup?.(point.raw[1]) || color;
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("class", "et-sparkline");
@@ -109,7 +121,7 @@ export function renderSparkline(col, value, preparedColor, sharedRange) {
       rect.setAttribute("width", String(barWidth));
       rect.setAttribute("height", String(Math.max(1, Math.abs(baseline - point.y))));
       rect.setAttribute("rx", "0.5");
-      const fill = observationColor(point.source, opts) || (lookup ? stroke : pointColor(point));
+      const fill = point.color || stroke;
       rect.setAttribute("fill", fill);
       rect.append(tooltip(point.raw));
       inspectable(rect, observationTooltip(point.raw[0], point.raw[1], opts.y_fmt, point.source, pointColor(point),
@@ -157,8 +169,7 @@ export function renderSparkline(col, value, preparedColor, sharedRange) {
     if (point.y == null) return;
     const isEnd = index === 0 || index === scaled.length - 1;
     const visible = showMarkers && (!endsOnly || isEnd);
-    const perPoint = observationColor(point.source, opts);
-    const markerColor = perPoint || resolveColor(opts.marker_color) || pointColor(point);
+    const markerColor = point.color || resolveColor(opts.marker_color) || pointColor(point);
     let dot;
     if (visible && opts.shape && opts.shape !== "circle") {
       dot = markerGraphic({shape: opts.shape, angle: opts.angle, color: markerColor,

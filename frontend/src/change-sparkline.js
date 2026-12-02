@@ -1,4 +1,4 @@
-import { createColorScale, getColorForValue, resolveColor, observationColor } from "./color.js";
+import { createColorScale, getColorForValue, resolveColor } from "./color.js";
 import { inspectable } from "./tooltips.js";
 import { observationTooltip } from "./tooltip-data.js";
 
@@ -33,7 +33,7 @@ export function changeColorScale(opts, values, mode = "lch") {
 }
 
 /** Equal rectangles: steady is centered; up/down shift by half a rectangle height. */
-export function renderChangeSparkline(points, opts, colorForValue) {
+export function renderChangeSparkline(points, opts, colorForValue, perObservation) {
   const width = opts.width || 64;
   const height = opts.height || 18;
   const pad = Math.min(1.5, height / 8);
@@ -63,7 +63,7 @@ export function renderChangeSparkline(points, opts, colorForValue) {
     rect.setAttribute("width", String(slot * 0.7));
     rect.setAttribute("height", String(rectHeight));
     rect.setAttribute("rx", String(Math.min(0.6, slot * 0.35)));
-    const color = observationColor(source, opts) || colors(value);
+    const color = perObservation(source, index) || colors(value);
     rect.setAttribute("fill", color);
     rect.setAttribute("data-state", state);
     const data = observationTooltip(x, value, opts.y_fmt, source, color, [opts.x, opts.y, "x", "y", "value"]);

@@ -70,6 +70,8 @@ An explicit observation `color` overrides lookup on bars, dots and change
 rectangles. On lines/areas it applies only to visible markers. Visible markers
 also honor `marker_color` before lookup. Tooltip swatches follow the painted
 line/area lookup or visible marker, rather than an invisible observation override.
+[ADR-104](104-sparkline-observation-colors.md) adds sibling-array and category
+bindings between the explicit observation override and marker defaults.
 
 Change palettes preserve ADR-070's whole-steady-interval midpoint and delta
 semantics. Bounds must contain that interval; an explicit midpoint must match

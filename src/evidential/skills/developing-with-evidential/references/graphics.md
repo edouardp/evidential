@@ -135,6 +135,29 @@ expands abbreviated/rounded numbers to readable full values. Sparklines select
 one observation by x-position. Signed-area tooltip swatches match the fill on
 the observation's side of the reference.
 
+An observation struct's `color` key overrides its bar, dot, or change marker
+colour. Other scalar fields besides the plotted coordinates appear as extra
+tooltip lines.
+
+```python
+history = [
+    {"x": "Mon", "y": 3, "color": "#2563eb", "outcome": "succeeded"},
+    {"x": "Tue", "y": 1, "color": "#dc2626", "outcome": "failed"},
+]
+table = EvidentialTable([{"history": history}], columns=[col.sparkline("history", type="bar")])
+```
+
+Use `color="@history_colours"` to read a sibling array in original observation
+order, including gaps. The sibling can be omitted from the displayed columns.
+Construction and data updates reject unequal lengths when both arrays are
+present and reject a present non-array sibling value. An absent or null sibling
+array or a missing, null, blank, or non-string entry falls back. If unvalidated
+arrays reach the renderer, missing entries fall back and surplus entries are ignored.
+
+Alternatively, use `color_by="outcome", colors={"succeeded": "#2563eb", "failed": "#dc2626"}`
+to map a string field on each observation. Missing or unmapped categories fall
+back. Category maps currently have no automatic legend.
+
 All columns support `.tooltip(False)`, `.tooltip("@field")` and literal
 multiline text. Hover delays are seconds: table
 `settings(tooltips={"delay": 0.8, "text_delay": 1.5})`, or per-column
@@ -169,9 +192,12 @@ for two, three and four colors, horizontal bars and rotated bars.
   observations. Explicit alpha stops allow transparent baselines; closely spaced
   stops create sharp threshold bands. Colors beyond fixed endpoints clamp
   without clipping the data. Missing observations leave gaps.
-- An observation `color` key overrides bars, dots and change markers. For
-  lines/areas it colors visible markers only, never an outgoing interval.
-  `marker_color` overrides lookup for visible markers, after observation colors.
+- Discrete mark colour comes from the observation `color`, then the sibling
+  array or category map, then `marker_color` where applicable, then the gradient,
+  then the solid or theme default. A binding or map can be combined with a
+  gradient. For lines and areas, per-observation colours apply to visible
+  markers only. Tooltips use the resolved mark colour or sample the chart paint
+  when there is no visible marker.
 - Area-only `fill_opacity=0.5` sets a fixed opacity; `fill_opacity=(0, 0.6)`
   fades from transparent at the reference/zero baseline toward 60% opacity at
   each plotted y edge, leaving the outline unchanged. It multiplies color-stop

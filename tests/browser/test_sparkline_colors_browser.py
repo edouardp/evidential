@@ -14,6 +14,54 @@ from evidential import col
 pytestmark = pytest.mark.browser
 
 
+def test_sibling_and_category_colors_render_with_matching_tooltips(page, live_server):
+    data = [
+        {
+            "history": [{"x": "Mon", "y": 3, "color": "#a855f7"}, None, {"x": "Wed", "y": 5}],
+            "history_colours": ["#000000", "#f59e0b", "#2563eb"],
+            "outcomes": [{"x": "Mon", "y": 4, "outcome": "failed", "jobs": 1200}, {"x": "Wed", "y": 2}],
+        }
+    ]
+    mount(
+        page,
+        live_server,
+        [
+            (
+                "Observation colours",
+                data,
+                [
+                    col.sparkline("history", type="bar", color="@history_colours"),
+                    col.sparkline(
+                        "outcomes",
+                        type="line",
+                        markers=True,
+                        color="#64748b",
+                        color_by="outcome",
+                        colors={"failed": "#dc2626"},
+                    ),
+                ],
+            )
+        ],
+    )
+    expect(page.locator("thead th")).to_have_count(2)
+    bars = page.locator("tbody rect")
+    expect(bars).to_have_count(2)
+    expect(bars.first).to_have_attribute("fill", "#a855f7")
+    expect(bars.last).to_have_attribute("fill", "#2563eb")
+    page.locator("td").first.locator("circle").last.hover(force=True)
+    tooltip = page.locator(".et-tooltip")
+    expect(tooltip.locator(".et-tooltip-swatch")).to_have_css("background-color", "rgb(37, 99, 235)")
+
+    expect(page.locator("tbody polyline")).to_have_attribute("stroke", "#64748b")
+    markers = page.locator("td").last.locator("circle")
+    expect(markers.first).to_have_attribute("fill", "#dc2626")
+    expect(markers.last).to_have_attribute("fill", "#64748b")
+    markers.first.hover(force=True)
+    expect(tooltip.locator(".et-tooltip-swatch")).to_have_css("background-color", "rgb(220, 38, 38)")
+    expect(tooltip).to_contain_text("failed")
+    expect(tooltip).to_contain_text("1,200")
+
+
 def test_notebook_gradient_demo_renders_all_styles_and_matching_tooltip_colors(page, live_server):
     notebook = Path(__file__).resolve().parents[2] / "notebooks/40_sparklines_and_booleans.py"
     _, definitions = runpy.run_path(str(notebook))["app"].run()

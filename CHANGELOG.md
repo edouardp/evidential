@@ -6,6 +6,17 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+### Added
+
+- Sparklines can colour each observation from a sibling array with
+  `color="@column"` or from an observation category with `color_by` and `colors`.
+  Tooltip swatches use the resolved colours.
+
+### Documentation
+
+- Documented sparkline observation `color` overrides and extra scalar fields
+  in observation tooltips.
+
 ### Removed
 
 - **Breaking change.** Removed `comparison_table`, `grouped_table`,

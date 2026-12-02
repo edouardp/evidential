@@ -122,6 +122,7 @@ dated, immutable record of the decisions behind them.
 | [101](101-widget-css-isolation.md) | Widget CSS Isolation in Embedded Documents | Accepted |
 | [102](102-duckdb-two-relations.md) | DuckDB 2 Relation Results | Accepted |
 | [103](103-retire-sql-table-builders.md) | Retire SQL Table Builders | Accepted |
+| [104](104-sparkline-observation-colors.md) | Bind Sparkline Observation Colours | Accepted |
 
 ## Creating New ADRs
 

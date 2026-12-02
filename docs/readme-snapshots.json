@@ -19,7 +19,7 @@
     "src/evidential/__main__.py": "d4cf01a4fd63f2ce14fdff47d82a3e7f7793e8b88f1cae04d27fa841b459ce9b",
     "src/evidential/_aliases.py": "5e207c4a862754e1ca9f7ea309a0e489bf158a7e380876f8edcf20eeee1438f1",
     "src/evidential/_color.py": "dd53b93a8d2e3d10228b1554cc324e3b7e7a63eb7f1d0cd50376f2e97060a8b7",
-    "src/evidential/_column.py": "1a2bdbab25758a1ab5f4c3e8d2245ddabb8cb1cd424f9a880f9981b92b0c4e3f",
+    "src/evidential/_column.py": "7fc23c705489286a389c9cee8147389d094ca576a6ff05371610d92d49d45131",
     "src/evidential/_column_options.py": "815762b103364678d98bf4664092567466b1318a8582ca60aa2f1954b43609aa",
     "src/evidential/_compat.py": "f51d6c0013acf8eb4a16bbab18adafc24846825073beeb3df9dea3ca3c6cce7c",
     "src/evidential/_distribution.py": "16278a133e89b66addd282a3209ff3c34a1bb59baff0e3fb17f2ffaacb5f4992",
@@ -28,7 +28,7 @@
     "src/evidential/_marker.py": "6ca0a6455cb34eff75b3f0171a3cc630a534ac94a3df00dd3e6f33e44cf49bd6",
     "src/evidential/_netscape.py": "4f02d582fa4f80567ea60b3c569a9734246a0de6fd923a5f8a1a10a02e1e7152",
     "src/evidential/_row_layout.py": "da35fc68f39c8d6223a6d027cbe41d957fdd0452cd8b3be288799e903a55ee21",
-    "src/evidential/_sparkline.py": "c23ac7ff097217de6b530c69175ec72b864d770f54e19a695df8305ab9ce126c",
+    "src/evidential/_sparkline.py": "a7ee5f7a28236b8ad0f2d93eaf5601bb9def2622a8bc079a3e18f3e8f9973ec8",
     "src/evidential/_spec.py": "ff926b1e2f2b2f6e07bae47cccf389978136086cc00b44f79fa1dd143734b675",
     "src/evidential/_sql.py": "54932706c16058b4af3853000dcc29757c361e7db34e0f2751a407c9bde1f3d0",
     "src/evidential/_text_style.py": "99f38816be21786b8d72e4f19ed1a2a63ee5e4db15f536774ed29f9f9482d005",
@@ -36,7 +36,7 @@
     "src/evidential/client.py": "f9cc985896d85ead582e731af60354cd2db75c1b2b52428d493484f27ba84146",
     "src/evidential/col.py": "1d827527ab6319f5590f1dfef787eabe23a28ab8b2dd37ff4e5257fea16f456d",
     "src/evidential/color.py": "51a964ab798520717c2e03f282b125460008acfc0ece66eab8edd94b0ddd1c0b",
-    "src/evidential/configuration.py": "c8042025e8cc37fefb38b5b74717c4fd74c1609764dacefb44f3fb5d78f669a8",
+    "src/evidential/configuration.py": "7fdcc4147c96528e64893931cc8a8cb696ab7d033492aa7ed189a97fa7ece5a4",
     "src/evidential/data.py": "b47ee55fbb1c45f45937c51214cdd920efd7f3a00c3ad166d261df334be8230f",
     "src/evidential/dimension.py": "d330d2597ddd086baa8778fc950f833cc2b8e5b42fc21c488844d85386de4d7c",
     "src/evidential/domain.py": "9e607e105122cffb1a6cc4de27adb15bdc3f73af1184b3506302cb908bf34ba9",
@@ -54,8 +54,8 @@
     "src/evidential/static/dimension-grid.css": "36ed0a4fad3640f01aa46785392be8e6f2d00e75b8cdf935741456e73f44bdb8",
     "src/evidential/static/dimension-grid.js": "80d070fe38a8744eb329b38a7ff6aff5e76edf1b5485e9e57979becf9d0dc1bd",
     "src/evidential/static/table.css": "c0caf2b466ec35c565651edd73eab35b9c0fb3abcfbb9f04919f3fe1b7bcbd87",
-    "src/evidential/static/table.js": "90fcfd4ac499a2304975c74b64be1eba79847303fd1fc2d8793c5cb97b5e1425",
-    "src/evidential/table.py": "6f2f48820a119cab0c079c579f4b3cc98c63d5ac40b15fbd2a2a9b3dd78efd58",
+    "src/evidential/static/table.js": "2a34bbc9021c6ae7e51bb5991881f6755093af5dc0d5261def4a784056ac6bf4",
+    "src/evidential/table.py": "f6b14ba83432acecfda6cfbbc7a0f810534fbaf01933f4c7e61bffd84d028263",
     "uv.lock": "a9765a9880d18a664429527f13956b4f4e4b7100252f4cc84904eeb036be885f"
   },
   "images": {
@@ -122,17 +122,17 @@
     "docs/api/images/prior-period-comparison.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "prior_comparison",
-      "sha256": "1d6177a51a0a445d72bda1d7b0330ccb88fa8818ed80fb5d114f34aeeb61a738"
+      "sha256": "3e89fd1443132d0e9d6c4e360652b90f9fb0fcbb0220a7f13bc79d46cfb7337c"
     },
     "docs/api/images/rules.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "rules",
-      "sha256": "d666f042a1c9b7b9d94b4ee449805834400a39c0c5fae7f33bdc0b1cdf4c1a09"
+      "sha256": "2377a9c7d14f5f214ade9e04bee556c4f1e517afc14d9157af3359b7f40d93c5"
     },
     "docs/api/images/top-items-by-sales.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "ad_hoc_query",
-      "sha256": "bf68b72c7026ed993b575796d9868112fd26b924090d20a0ed30d36ef989e913"
+      "sha256": "1fd9c055df131c5ae4c098db1c47c6ec9d0c485b17807eb03c2810068c08aa61"
     },
     "docs/preview.png": {
       "notebook": "notebooks/49_api_screenshots.py",
@@ -172,7 +172,7 @@
     "docs/img/graphics/point-overlaps.png": {
       "notebook": "notebooks/50_graphics_gallery.py",
       "cell": "graphic_point_overlaps",
-      "sha256": "962f82d65142a12d275b475329d49bd825e872f5ea93a6c999dac11d3f3c03e0"
+      "sha256": "c1aea6b144032a7b5050b06269643d4d4c5eb27aedad9342bbff7fea60b6d50c"
     },
     "docs/img/graphics/boxplot.png": {
       "notebook": "notebooks/50_graphics_gallery.py",

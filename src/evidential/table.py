@@ -15,6 +15,7 @@ from ._domain import resolve_domains
 from ._netscape import _NetscapeHTML
 from ._netscape import render as _netscape_html
 from ._row_layout import display_records, split_legacy, unwrap_view
+from ._sparkline import validate_sparkline_color_arrays
 from .configuration import TABLE_DEFAULTS, TableOptions, unknown_option, validate_options
 from .data import (
     _make_canonical_column,
@@ -205,6 +206,7 @@ def _prepare_columns_and_rows(
     prepared, client_rules = resolve_rules(prepared, rules)
     coerced = _resolve_column_groups(_coerce_columns(columns, column_config, inferred), column_groups)
     coerced = _center_chips(coerced, column_config, explicit_columns)
+    validate_sparkline_color_arrays(coerced, prepared)
     coerced = resolve_domains(coerced)
     coerced, hidden = resolve_encodings(coerced, prepared)
     apply_hidden_columns(prepared, hidden)

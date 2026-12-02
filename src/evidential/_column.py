@@ -676,6 +676,8 @@ class Column(TextStyle, Mapping[str, Any]):
         x: str | None = None,
         y: str | None = None,
         color: str | None = None,
+        color_by: str | None = None,
+        colors: Mapping[str, str] | None = None,
         fit_to_data: bool | None = None,
         reference: float | None = None,
         reference_color: str | None = None,
@@ -696,10 +698,20 @@ class Column(TextStyle, Mapping[str, Any]):
     ) -> Self:
         """Draw the cell's array as a compact chart, including up/steady/down changes.
 
+        An observation struct's ``color`` key overrides the colour of its bar,
+        dot, or change marker. For lines and areas it colours visible markers.
+        Other scalar fields besides the plotted coordinates appear as extra lines
+        in the observation tooltip.
+
         :param type: ``"line"`` (default), ``"area"``, ``"bar"``, ``"points"`` or ``"change"``.
         :param x: field for the x values.
         :param y: field for the y values.
-        :param color: stroke/fill colour.
+        :param color: solid stroke/fill colour, or ``"@column"`` for a sibling array
+            of colours in observation order. Table construction and updates reject
+            unequal array lengths. Missing colours fall back to the gradient or default.
+        :param color_by: observation field holding a string category. Supply with ``colors``.
+        :param colors: map from category strings to colours. Unmapped values use the
+            gradient or solid colour. Choose either this map or a sibling array binding.
         :param fit_to_data: scale to the data's range rather than zero.
         :param reference: horizontal reference and area/bar origin (e.g. 1 for 100%).
         :param reference_color: reference line colour.
@@ -707,7 +719,7 @@ class Column(TextStyle, Mapping[str, Any]):
         :param width: chart width (the viewBox, in pixels).
         :param height: chart height (the viewBox, in pixels).
         :param markers: draw a marker at every point, or ``"ends"`` for the endpoints.
-        :param marker_color: marker colour; a per-point ``color`` key wins.
+        :param marker_color: fallback for visible markers, before the gradient or solid colour.
         :param shape: MarkerShape for visible point/line/area markers (default circle).
         :param angle: clockwise marker rotation in degrees.
         :param outline: marker outline; omitted markers retain their outline-free default.
@@ -727,6 +739,10 @@ class Column(TextStyle, Mapping[str, Any]):
         Example::
 
             col.sparkline("trend", type="area", color="#0ea5e9")
+            history = [{"x": "Mon", "y": 3, "color": "#2563eb"},
+                       {"x": "Tue", "y": 1, "color": "#dc2626"}]
+            # With history stored in the row's "history" field:
+            col.array("history").sparkline(type="bar")
         """
         options = {
             **dict(self._spec.get("sparkline_options") or {}),
@@ -735,6 +751,8 @@ class Column(TextStyle, Mapping[str, Any]):
                 x=x,
                 y=y,
                 color=color,
+                color_by=color_by,
+                colors=colors,
                 fit_to_data=fit_to_data,
                 reference=reference,
                 reference_color=reference_color,
@@ -754,9 +772,14 @@ class Column(TextStyle, Mapping[str, Any]):
                 color_domain=color_domain,
             ),
         }
+        if color is not None:
+            options.pop("color_column", None)
         options = normalize_sparkline_options(options)
-        colors = normalize_sparkline_colors(options, self._spec.get("color_options") or {})
-        return self._with(viz="sparkline", sparkline_options=options, color_options=colors or None)
+        color_options = normalize_sparkline_colors(options, self._spec.get("color_options") or {})
+        # Replace the normalized group so a previous colour or binding cannot be merged back in.
+        return self._with(sparkline_options=None)._with(
+            viz="sparkline", sparkline_options=options, color_options=color_options or None
+        )
 
     def chip(
         self,
@@ -1442,6 +1465,8 @@ def sparkline(
     x: str | None = None,
     y: str | None = None,
     color: str | None = None,
+    color_by: str | None = None,
+    colors: Mapping[str, str] | None = None,
     fit_to_data: bool | None = None,
     reference: float | None = None,
     reference_color: str | None = None,
@@ -1464,11 +1489,21 @@ def sparkline(
 ) -> Column:
     """An array column drawn as a sparkline.
 
+    An observation struct's ``color`` key overrides the colour of its bar,
+    dot, or change marker. For lines and areas it colours visible markers.
+    Other scalar fields besides the plotted coordinates appear as extra lines
+    in the observation tooltip.
+
     :param name: the column holding the array.
     :param type: ``"line"`` (default), ``"area"``, ``"bar"``, ``"points"`` or ``"change"``.
     :param x: field for the x values.
     :param y: field for the y values.
-    :param color: stroke/fill colour.
+    :param color: solid stroke/fill colour, or ``"@column"`` for a sibling array
+        of colours in observation order. Table construction and updates reject
+        unequal array lengths. Missing colours fall back to the gradient or default.
+    :param color_by: observation field holding a string category. Supply with ``colors``.
+    :param colors: map from category strings to colours. Unmapped values use the
+        gradient or solid colour. Choose either this map or a sibling array binding.
     :param fit_to_data: scale to the data's range rather than zero.
     :param reference: horizontal reference and area/bar origin (e.g. 1 for 100%).
     :param reference_color: reference line colour.
@@ -1476,6 +1511,7 @@ def sparkline(
     :param width: chart width (the viewBox, in pixels).
     :param height: chart height (the viewBox, in pixels).
     :param markers: draw a marker at every point (line/area too).
+    :param marker_color: fallback for visible markers, before the gradient or solid colour.
     :param shape: MarkerShape for visible markers (default circle).
     :param angle: clockwise marker rotation in degrees.
     :param outline: True, False, or an outline color; default False for sparkline markers.
@@ -1492,12 +1528,18 @@ def sparkline(
     Example::
 
         col.sparkline("trend", type="area", x="date", y="trips", color="#53768a")
+        history = [{"x": "Mon", "y": 3, "color": "#2563eb"},
+                   {"x": "Tue", "y": 1, "color": "#dc2626"}]
+        # With history stored in the row's "history" field:
+        col.sparkline("history", type="bar")
     """
     return array(name, title=title, **extra).sparkline(
         type=type,
         x=x,
         y=y,
         color=color,
+        color_by=color_by,
+        colors=colors,
         fit_to_data=fit_to_data,
         reference=reference,
         reference_color=reference_color,

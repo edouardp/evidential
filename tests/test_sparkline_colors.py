@@ -1,10 +1,114 @@
-"""Sparkline gradients reuse the fluent cell-color API and mapping declaration."""
+"""Sparkline gradients and per-observation colours in fluent and mapping declarations."""
 
 import math
 
 import pytest
 
 from evidential import EvidentialTable, col, domain
+
+
+def test_sibling_color_binding_is_normalized_and_composes_with_gradients():
+    shared = domain.numeric("history").palette("viridis")
+    data = [{"series": [1, None, 3], "paint": ["tab:blue", None, "red"]}]
+    for column in (
+        col.sparkline("series", color="@paint", color_scale="viridis"),
+        col.array("series").gradient(scale="viridis").sparkline(color="@paint"),
+        col.sparkline("series", color="@paint").gradient(scale="viridis"),
+        col.sparkline("series", color="@paint").domain(shared),
+        {"name": "series", "viz": "sparkline", "sparkline_options": {"color": "@paint"}},
+    ):
+        table = EvidentialTable(data, columns=[column])
+        options = table.columns[0]["sparkline_options"]
+        assert options["color_column"] == "paint"
+        assert "color" not in options
+        assert table.rows == data
+        assert [column["name"] for column in table.columns] == ["series"]
+
+
+def test_chaining_color_replaces_the_sibling_binding():
+    base = col.sparkline("series", color="@paint")
+    assert base.sparkline(color="@other")["sparkline_options"]["color_column"] == "other"
+    solid = base.sparkline(color="red")
+    assert solid["sparkline_options"] == {"type": "line", "color": "red"}
+    assert solid.sparkline(color="@paint") == base
+    assert base.sparkline(markers=True)["sparkline_options"]["color_column"] == "paint"
+
+
+def test_category_colors_are_copied_and_work_with_solid_and_gradient_defaults():
+    colors = {"passed": "blue", "failed": " red "}
+    bar = col.sparkline("series", type="bar", color_by="outcome", colors=colors, color="gray")
+    points = col.array("series").sparkline(type="points", color_by="outcome", colors=colors).gradient(scale="viridis")
+    mapping = {"name": "series", "viz": "sparkline", "sparkline_options": {"color_by": "outcome", "colors": colors}}
+    colors["passed"] = "green"
+    for column, expected in [(bar, "blue"), (points, "blue"), (mapping, "green")]:
+        table = EvidentialTable([{"series": [{"y": 1, "outcome": "passed"}]}], columns=[column])
+        options = table.columns[0]["sparkline_options"]
+        assert options["color_by"] == "outcome"
+        assert options["colors"] == {"passed": expected, "failed": "red"}
+
+
+@pytest.mark.parametrize(
+    ("options", "error", "message"),
+    [
+        ({"color": "@  "}, ValueError, "column name"),
+        ({"color_by": "outcome"}, ValueError, "supplied together"),
+        ({"colors": {"passed": "blue"}}, ValueError, "supplied together"),
+        ({"color_by": "", "colors": {"passed": "blue"}}, ValueError, "field name"),
+        ({"color_by": "outcome", "colors": {}}, ValueError, "nonempty map"),
+        ({"color_by": "outcome", "colors": {"passed": " "}}, ValueError, "nonblank colors"),
+        ({"color_by": "outcome", "colors": {1: "blue"}}, TypeError, "sparkline_options.colors"),
+        ({"color_by": "outcome", "colors": {"passed": 1}}, TypeError, "sparkline_options.colors"),
+        (
+            {"color": "@paint", "color_by": "outcome", "colors": {"passed": "blue"}},
+            ValueError,
+            "mutually exclusive",
+        ),
+    ],
+)
+def test_invalid_observation_color_options_fail_on_builder_and_mapping_paths(options, error, message):
+    with pytest.raises(error, match=message):
+        col.sparkline("series", **options)
+    with pytest.raises(error, match=message):
+        EvidentialTable(
+            [{"series": [1]}], columns=[{"name": "series", "viz": "sparkline", "sparkline_options": options}]
+        )
+
+
+@pytest.mark.parametrize(("color", "message"), [("red", "mutually exclusive"), ("@ink", "already specifies")])
+def test_mapping_rejects_conflicting_color_column_options(color, message):
+    with pytest.raises(ValueError, match=message):
+        EvidentialTable(
+            [{"series": [1]}],
+            columns=[
+                {
+                    "name": "series",
+                    "viz": "sparkline",
+                    "sparkline_options": {"color": color, "color_column": "paint"},
+                }
+            ],
+        )
+
+
+@pytest.mark.parametrize("paint", [[], ["red"], ["red", "blue", "green"]])
+def test_unequal_known_lengths_fail_at_construction_and_on_update(paint):
+    valid = [{"series": [1, None], "paint": ["red", None]}]
+    invalid = [*valid, {"series": [1, None], "paint": paint}]
+    column = col.sparkline("series", color="@paint")
+    with pytest.raises(ValueError, match=rf"'series' has 2 observations.*'paint' has {len(paint)} entries on row 2"):
+        EvidentialTable(invalid, columns=[column])
+    table = EvidentialTable(valid, columns=[column])
+    with pytest.raises(ValueError, match="on row 2"):
+        table.set_data(invalid)
+    assert table.rows == valid
+
+
+def test_color_binding_requires_an_array_when_present_and_allows_missing_values():
+    data = [{"series": [1]}, {"series": [2], "paint": None}, {"series": None, "paint": ["red", "blue"]}]
+    column = col.sparkline("series", color="@paint")
+    table = EvidentialTable(data, columns=[column])
+    assert table.rows == data
+    with pytest.raises(TypeError, match="color column 'paint' to be an array on row 1"):
+        EvidentialTable([{"series": [1], "paint": "red"}], columns=[column])
 
 
 @pytest.mark.parametrize("opacity", [0, 0.4, 1, (0, 0.6), (0.2, 0.8)])

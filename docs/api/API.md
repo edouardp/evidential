@@ -614,11 +614,10 @@ columns=[
   inside `neutral_range`.
 
 - **Sparkline** — `.sparkline(type="line"|"area"|"bar"|"points"|"change", x=, y=,
-  color=, fit_to_data=, y_fmt=, width=, height=, markers=, marker_color=, shape=, angle=, outline=, signed=, fill_opacity=,
+  color=, color_by=, colors=, fit_to_data=, y_fmt=, width=, height=, markers=, marker_color=, shape=, angle=, outline=, signed=, fill_opacity=,
   reference=, reference_color=, delta=, steady=, color_scale=, color_domain=)`
   over an array column. `type="points"` draws only markers; `markers=True` adds a
-  dot at every point and `markers="ends"` only the endpoints; a per-point
-  `color` key on the data overrides `marker_color`; `signed=True` splits an area
+  dot at every point and `markers="ends"` only the endpoints. `signed=True` splits an area
   fill at the zero baseline. For ordinary sparklines, `reference=1` draws a
   dashed 100% line (with `y_fmt="pct1"`) and anchors the area/bar origin there.
   `signed=True` then fills above it with `color` and below it with the negative
@@ -636,6 +635,40 @@ columns=[
   The public `SparklineType` literal alias lists the five supported styles and
   is shared by both builders and the configuration schema. Import it with
   `from evidential import SparklineType` when annotating your own helpers.
+
+  A structured observation's `color` key overrides its bar, dot, or change
+  marker colour. Other scalar fields besides the plotted coordinates appear as
+  extra lines in the observation tooltip.
+
+  ```python
+  history = [
+      {"x": "Mon", "y": 3, "color": "#2563eb", "outcome": "succeeded"},
+      {"x": "Tue", "y": 1, "color": "#dc2626", "outcome": "failed"},
+  ]
+  table = EvidentialTable([{"history": history}], columns=[col.sparkline("history", type="bar")])
+  ```
+
+  Use `color="@history_colours"` to read colours from a sibling array in each
+  row. The sibling can be omitted from the displayed columns. Entries align
+  by original position, including gaps and the first slot in change sparklines
+  with `delta=True`. Table construction and data updates reject unequal lengths
+  when both arrays are present, and reject a non-array colour value alongside an
+  observation array. An absent or null sibling array or a missing, null, blank,
+  or non-string entry uses the fallback colour. If a shorter array reaches the
+  renderer without Python validation, missing entries fall back and surplus
+  entries in a longer array are ignored.
+
+  Alternatively, use `color_by` and `colors` to map a string field on the
+  observation. Missing or unmapped categories use the fallback colour. Category
+  mappings currently have no automatic legend.
+
+  ```python
+  col.sparkline("history", type="bar", color="@history_colours")
+  col.sparkline(
+      "history", type="bar", color_by="outcome",
+      colors={"succeeded": "#2563eb", "failed": "#dc2626", "mixed": "#f59e0b"},
+  )
+  ```
 
   Every style accepts the usual fluent gradient API. It colors the graphic by
   each observation's **y value**, rather than shading the table cell:
@@ -664,11 +697,12 @@ columns=[
   across the chart, including between observations. A peak above a threshold
   can have a red tip while the area below the threshold stays green. Missing
   observations leave gaps. Closely spaced explicit stops make sharp bands.
-  A structured observation's `color` overrides bars, dots and change markers;
-  for lines/areas it applies only to visible markers, never outgoing intervals.
-  Visible markers use observation color, then `marker_color`, then gradient or
-  overall color. Tooltips use matching swatches. Gradients override the default
-  signed-area fills.
+  Discrete marks use the observation's `color` first, then the sibling array
+  or category map, then `marker_color` where applicable, then the gradient,
+  then the solid or theme default. For lines and areas, the observation and
+  binding colours apply to visible markers only. Swatches use the resolved mark
+  colour or sample the chart paint when there is no visible marker. Gradients
+  override the default signed-area fills.
 
   Area-only `fill_opacity=` accepts an opacity from 0 to 1 or a
   `(baseline_opacity, edge_opacity)` pair. The pair ramps from the baseline
@@ -689,7 +723,8 @@ columns=[
   ])
   ```
 
-  Constant `color=` and gradient settings are mutually exclusive. Row-level `scale_column` and
+  Solid `color=` and gradient settings are mutually exclusive. A sibling array
+  binding or category map can be combined with a gradient. Row-level `scale_column` and
   `conditional_colors` do not apply to sparkline arrays. Existing sparkline
   `color_scale=`/`color_domain=` options and fluent `.color(...)` remain supported; prefer `.gradient(...)`
   for new examples and do not supply conflicting declarations.
@@ -1423,7 +1458,7 @@ other than `auto`, `merge`, `group` and `subcolumns` return a `Column`;
 | `col.color(name, *, title=, **options)` | colour scale |
 | `col.chip(name, *, min_width=, conditional_colors=, scale=, min=, max=, midpoint=, **extra)` | pill |
 | `col.delta(name, *, down_is_good=, neutral_range=, chip=)` | change indicator |
-| `col.sparkline(name, *, type="line"\|"area"\|"bar"\|"points"\|"change", x=, y=, color=, fit_to_data=, reference=, reference_color=, y_fmt=, width=, height=, markers=, marker_color=, shape=, angle=, outline=, signed=, fill_opacity=, delta=, steady=, color_scale=, color_domain=, title=)` | trend |
+| `col.sparkline(name, *, type="line"\|"area"\|"bar"\|"points"\|"change", x=, y=, color=, color_by=, colors=, fit_to_data=, reference=, reference_color=, y_fmt=, width=, height=, markers=, marker_color=, shape=, angle=, outline=, signed=, fill_opacity=, delta=, steady=, color_scale=, color_domain=, title=)` | trend |
 | `col.symbols(name, *, symbol=, shape=, angle=, outline=, empty=, max=, image=, color=, empty_color=, size=, gap=, align=, title=)` | repeated symbols |
 | `col.rating(name, *, max=5, shape=, angle=, outline=, symbol="★", empty="☆", color="#f59e0b")` | star rating |
 | `col.repeat(name, **options)` | alias for `symbols` |

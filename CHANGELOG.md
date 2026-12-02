@@ -4,13 +4,22 @@ All notable changes to this project are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.3.0 (2026-12-03)
 
 ### Added
 
 - Sparklines can colour each observation from a sibling array with
   `color="@column"` or from an observation category with `color_by` and `colors`.
   Tooltip swatches use the resolved colours.
+- Locate the bundled development skill from the installed package: the
+  `agent.skills` entry point, `evidential.skills.path()` and
+  `python -m evidential`. The `EvidentialTable`, `DimensionGrid`, `col` and
+  `settings` docstrings also point to it.
+
+### Changed
+
+- Refresh locked dependencies, including playwright 1.65.1, ruff and
+  boto3/botocore. Playwright no longer depends on pyee, so pyee leaves the lock.
 
 ### Documentation
 

@@ -16,6 +16,30 @@ const column = (type, overrides = {}) => ({name: "series", viz: "sparkline", typ
   sparkline_options: {type, width: 100, height: 30}, color_options: colors, ...overrides});
 const values = [-4, 0, 8];
 
+test("blank and invalid observation colors fall back for bar paint and swatches", () => {
+  const col = column("bar", {color_options: {}, sparkline_options: {type: "bar", color: "gray"}});
+  const css = "color-mix(in srgb, red, blue)";
+  const history = ["   ", "not-a-css-color", "constructor", " tab:blue ", "var(--series-color)", css]
+    .map(color => ({y: 3, color}));
+  const bars = [...renderSparkline(col, history).querySelectorAll("rect")];
+  const expected = ["gray", "gray", "gray", "#1f77b4", "var(--series-color)", css];
+  assert.deepEqual(bars.map(bar => bar.getAttribute("fill")), expected);
+  assert.deepEqual(bars.map(bar => inspectionData(bar).color), expected);
+});
+
+test("theme compilation treats encoding option names in a colors map as categories", () => {
+  const colors = {sources: "fixed:red", gradient: "blue", color_options: "green"};
+  const col = themeColors("light").compile(column("bar", {sparkline_options: {
+    type: "bar", color: "gray", color_by: "kind", colors,
+  }, color_options: null}));
+  const source = ["palette", "sources", "gradient", "color_options"].map(kind => ({y: 3, kind}));
+  const bars = [...renderSparkline(col, source).querySelectorAll("rect")];
+  const expected = ["gray", "red", "blue", "green"];
+  assert.deepEqual(bars.map(bar => bar.getAttribute("fill")), expected);
+  assert.deepEqual(bars.map(bar => inspectionData(bar).color), expected);
+  assert.deepEqual(col.sparkline_options.colors, {...colors, sources: "red"});
+});
+
 test("sibling colors follow original slots and override the gradient after explicit colors", () => {
   const history = [{x: "a", y: -4, color: "#a855f7"}, null, ["c", 0], ["d", 8]];
   const bound = ["black", "green", " tab:blue "];

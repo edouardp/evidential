@@ -98,11 +98,22 @@ export function dataColor(value, spec) {
 
 /** Structured observations may override a numeric color encoding. */
 export function observationColor(source, spec) {
-  return source && typeof source === "object" && !Array.isArray(source) && typeof source.color === "string"
-    ? dataColor(source.color, spec) || null : null;
+  if (!source || typeof source !== "object" || Array.isArray(source) || typeof source.color !== "string") return null;
+  const color = dataColor(source.color.trim(), spec);
+  return typeof color === "string" && parseCssColor(document, color) ? color : null;
 }
 
-const cellColorParsers = new WeakMap();
+const cssColorParsers = new WeakMap();
+function parseCssColor(document, color) {
+  let parser = cssColorParsers.get(document);
+  if (!parser) {
+    parser = document.createElement("span").style;
+    cssColorParsers.set(document, parser);
+  }
+  parser.backgroundColor = "";
+  parser.backgroundColor = color;
+  return parser.backgroundColor;
+}
 
 /** Paint a cell fill above its row tint, leaving the text fully opaque.
  * Use CSS's own color parser so invalid values cannot invalidate every layer.
@@ -112,14 +123,7 @@ export function setCellBackground(cell, color) {
     cell.style.removeProperty("--et-cell-fill");
     return true;
   }
-  let parser = cellColorParsers.get(cell.ownerDocument);
-  if (!parser) {
-    parser = cell.ownerDocument.createElement("span").style;
-    cellColorParsers.set(cell.ownerDocument, parser);
-  }
-  parser.backgroundColor = "";
-  parser.backgroundColor = resolveColor(color);
-  const parsed = parser.backgroundColor;
+  const parsed = parseCssColor(cell.ownerDocument, resolveColor(color));
   if (!parsed) return false;
   cell.style.setProperty("--et-cell-fill", parsed);
   return true;

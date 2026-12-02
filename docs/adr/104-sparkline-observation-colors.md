@@ -43,8 +43,9 @@ Colour precedence for a discrete mark is:
 4. The y gradient, including shared palettes.
 5. Solid `color` or the chart's default colour.
 
-An observation field remains the most specific override. Both binding styles
-can use a gradient as a fallback. A literal `color` and an explicit gradient
+An observation field remains the most specific override. Blank or invalid
+observation `color` values fall through to the next colour source. Both binding
+styles can use a gradient as a fallback. A literal `color` and an explicit gradient
 remain mutually exclusive, preserving existing validation. Gradient bars keep
 their vertical paint and use the observation's y colour for the swatch.
 

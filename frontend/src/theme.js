@@ -86,8 +86,8 @@ export function themeColors(scheme, options = {}, native = value => value) {
     if (Array.isArray(value)) return value.map(item => compile(item));
     // Theme overrides are exact UI settings, not encoded data colours.
     if (key === "theme") return value;
-    const result = Object.fromEntries(Object.entries(value).map(([name, item]) => [name,
-      key === "colors" ? resolve(item) : compile(item, name)]));
+    if (key === "colors") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, resolve(item)]));
+    const result = Object.fromEntries(Object.entries(value).map(([name, item]) => [name, compile(item, name)]));
     if (["gradient", "color_options"].includes(key) && !value.color_scale && !value.color_stops) result.color_scale = defaultPalette;
     if (value.sources && !value.palette) result.palette = palette("tab10");
     bindColorResolver(result, resolve);

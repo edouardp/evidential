@@ -5,7 +5,7 @@ import { observationTooltip, tooltipValue } from "./tooltip-data.js";
 import { numeric } from "./mark-data.js";
 import { sparklinePoints } from "./sparkline-data.js";
 import { renderChangeSparkline } from "./change-sparkline.js";
-import { dataColor, observationColor, resolveColor } from "./color.js";
+import { cssColorOrNull, dataColor, observationColor, resolveColor } from "./color.js";
 import { sparklineColorScale } from "./sparkline-colors.js";
 import { verticalGradient } from "./sparkline-gradient.js";
 
@@ -14,9 +14,11 @@ export { sparklinePoints } from "./sparkline-data.js";
 function boundObservationColor(source, opts, color) {
   if (opts.colors && source && typeof source === "object" && !Array.isArray(source)) {
     const category = source[opts.color_by];
-    if (typeof category === "string" && Object.hasOwn(opts.colors, category)) return resolveColor(opts.colors[category]);
+    if (typeof category === "string" && Object.hasOwn(opts.colors, category)) {
+      return cssColorOrNull(resolveColor(opts.colors[category]));
+    }
   }
-  return typeof color === "string" && color.trim() ? dataColor(color.trim(), opts) : null;
+  return typeof color === "string" ? cssColorOrNull(dataColor(color.trim(), opts)) : null;
 }
 
 export function renderSparkline(col, value, preparedColor, sharedRange, colorArray) {

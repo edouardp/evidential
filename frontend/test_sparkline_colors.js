@@ -27,6 +27,31 @@ test("blank and invalid observation colors fall back for bar paint and swatches"
   assert.deepEqual(bars.map(bar => inspectionData(bar).color), expected);
 });
 
+test("invalid sibling-array colors fall through to the gradient for dot paint and swatches", () => {
+  const col = themeColors("light").compile(column("points", {
+    sparkline_options: {type: "points", color_column: "paint"},
+  }));
+  const history = [{y: -4, color: "not-a-css-color"}, 0, 8];
+  const siblingColors = ["tab:green", "not-a-css-color", "theme:unknown"];
+  const dots = [...renderSparkline(col, history, null, null, siblingColors).querySelectorAll("circle")];
+  const expected = ["#2ca02c", "#808080", "#0000ff"];
+  assert.deepEqual(dots.map(dot => dot.getAttribute("fill")), expected);
+  assert.deepEqual(dots.map(dot => inspectionData(dot).color), expected);
+});
+
+test("invalid category colors fall through to the solid default for bar paint and swatches", () => {
+  const theme = themeColors("dark", {adapt_colors: true});
+  const col = theme.compile(column("bar", {sparkline_options: {
+    type: "bar", color: "fixed:gray", color_by: "kind",
+    colors: {bad: "fixed:not-a-css-color", good: "theme:accent"},
+  }, color_options: null}));
+  const history = [{y: 3, kind: "bad"}, {y: 2, kind: "good"}];
+  const bars = [...renderSparkline(col, history).querySelectorAll("rect")];
+  const expected = ["gray", theme.tokens.accent];
+  assert.deepEqual(bars.map(bar => bar.getAttribute("fill")), expected);
+  assert.deepEqual(bars.map(bar => inspectionData(bar).color), expected);
+});
+
 test("theme compilation treats encoding option names in a colors map as categories", () => {
   const colors = {sources: "fixed:red", gradient: "blue", color_options: "green"};
   const col = themeColors("light").compile(column("bar", {sparkline_options: {

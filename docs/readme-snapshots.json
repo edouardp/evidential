@@ -54,7 +54,7 @@
     "src/evidential/static/dimension-grid.css": "36ed0a4fad3640f01aa46785392be8e6f2d00e75b8cdf935741456e73f44bdb8",
     "src/evidential/static/dimension-grid.js": "4076982e2be747e7e2c0a645661552141aad7028020d738eb87186bcfda1c733",
     "src/evidential/static/table.css": "c0caf2b466ec35c565651edd73eab35b9c0fb3abcfbb9f04919f3fe1b7bcbd87",
-    "src/evidential/static/table.js": "8c9b666238aa7c70d9fcdf66bef67c4af29777952c9be1b7964aae26112ed2c0",
+    "src/evidential/static/table.js": "0a685c5b72fe6c612703c9f9d3550f13d19659a61792e9cc886a92f194672e8b",
     "src/evidential/table.py": "f6b14ba83432acecfda6cfbbc7a0f810534fbaf01933f4c7e61bffd84d028263",
     "uv.lock": "a9765a9880d18a664429527f13956b4f4e4b7100252f4cc84904eeb036be885f"
   },
@@ -172,7 +172,7 @@
     "docs/img/graphics/point-overlaps.png": {
       "notebook": "notebooks/50_graphics_gallery.py",
       "cell": "graphic_point_overlaps",
-      "sha256": "c1aea6b144032a7b5050b06269643d4d4c5eb27aedad9342bbff7fea60b6d50c"
+      "sha256": "962f82d65142a12d275b475329d49bd825e872f5ea93a6c999dac11d3f3c03e0"
     },
     "docs/img/graphics/boxplot.png": {
       "notebook": "notebooks/50_graphics_gallery.py",
@@ -372,7 +372,7 @@
     "docs/img/dimension-grid.png": {
       "notebook": "notebooks/56_dimension_grid.py",
       "cell": "orders_grid",
-      "sha256": "09415171d559d82fad2d9134e672df83a9ef923f082ab38f482d0c77d0c9ac5b"
+      "sha256": "7a13b8122f7fe8ce1ee0dee1db83c35075b02ac2d0c04ff4d5959a6a710bda12"
     }
   }
 }

@@ -654,13 +654,13 @@ columns=[
   with `delta=True`. Table construction and data updates reject unequal lengths
   when both arrays are present, and reject a non-array colour value alongside an
   observation array. An absent or null sibling array or a missing, null, blank,
-  or non-string entry uses the fallback colour. If a shorter array reaches the
+  non-string, or invalid colour entry uses the fallback. If arrays reach the
   renderer without Python validation, missing entries fall back and surplus
-  entries in a longer array are ignored.
+  entries are ignored.
 
   Alternatively, use `color_by` and `colors` to map a string field on the
-  observation. Missing or unmapped categories use the fallback colour. Category
-  mappings currently have no automatic legend.
+  observation. Missing categories, unmapped categories, and invalid mapped
+  colours use the fallback. Category mappings currently have no automatic legend.
 
   ```python
   col.sparkline("history", type="bar", color="@history_colours")
@@ -669,6 +669,10 @@ columns=[
       colors={"succeeded": "#2563eb", "failed": "#dc2626", "mixed": "#f59e0b"},
   )
   ```
+
+  In dark mode, literal colours in `colors` stay exact by default and adapt only
+  with `adapt_colors=True`. `color.theme(...)` follows the widget's scheme, and
+  `color.fixed(...)` keeps its exact colour even when adaptation is enabled.
 
   Every style accepts the usual fluent gradient API. It colors the graphic by
   each observation's **y value**, rather than shading the table cell:

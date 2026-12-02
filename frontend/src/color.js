@@ -99,7 +99,11 @@ export function dataColor(value, spec) {
 /** Structured observations may override a numeric color encoding. */
 export function observationColor(source, spec) {
   if (!source || typeof source !== "object" || Array.isArray(source) || typeof source.color !== "string") return null;
-  const color = dataColor(source.color.trim(), spec);
+  return cssColorOrNull(dataColor(source.color.trim(), spec));
+}
+
+/** Validate resolved paint while retaining its original CSS spelling. */
+export function cssColorOrNull(color) {
   return typeof color === "string" && parseCssColor(document, color) ? color : null;
 }
 

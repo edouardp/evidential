@@ -44,10 +44,11 @@ Colour precedence for a discrete mark is:
 5. Solid `color` or the chart's default colour.
 
 An observation field remains the most specific override. Blank or invalid
-observation `color` values fall through to the next colour source. Both binding
-styles can use a gradient as a fallback. A literal `color` and an explicit gradient
-remain mutually exclusive, preserving existing validation. Gradient bars keep
-their vertical paint and use the observation's y colour for the swatch.
+colours from the observation, sibling array, or category map fall through to the
+next colour source. Both binding styles can use a gradient as a fallback. A
+literal `color` and an explicit gradient remain mutually exclusive, preserving
+existing validation. Gradient bars keep their vertical paint and use the
+observation's y colour for the swatch.
 
 Line and area bindings colour visible markers only. The stroke and area keep
 their series paint, which also supplies swatches when there is no visible marker.

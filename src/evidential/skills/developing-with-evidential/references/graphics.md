@@ -151,12 +151,18 @@ Use `color="@history_colours"` to read a sibling array in original observation
 order, including gaps. The sibling can be omitted from the displayed columns.
 Construction and data updates reject unequal lengths when both arrays are
 present and reject a present non-array sibling value. An absent or null sibling
-array or a missing, null, blank, or non-string entry falls back. If unvalidated
-arrays reach the renderer, missing entries fall back and surplus entries are ignored.
+array or a missing, null, blank, non-string, or invalid colour entry falls
+back. If unvalidated arrays reach the renderer, missing entries fall back and
+surplus entries are ignored.
 
 Alternatively, use `color_by="outcome", colors={"succeeded": "#2563eb", "failed": "#dc2626"}`
-to map a string field on each observation. Missing or unmapped categories fall
-back. Category maps currently have no automatic legend.
+to map a string field on each observation. Missing categories, unmapped
+categories, and invalid mapped colours fall back. Category maps currently have
+no automatic legend.
+
+In dark mode, literal colours in `colors` stay exact by default and adapt only
+with `adapt_colors=True`. `color.theme(...)` follows the widget's scheme, and
+`color.fixed(...)` keeps its exact colour even when adaptation is enabled.
 
 All columns support `.tooltip(False)`, `.tooltip("@field")` and literal
 multiline text. Hover delays are seconds: table

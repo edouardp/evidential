@@ -24,7 +24,7 @@ STAGES = (
     "uv run pyrefly",
     "shellcheck",
     "checkmake",
-    "uvx rumdl",
+    "uv run rumdl",
     "uv run python -m scripts.generate_readme --check",
 )
 

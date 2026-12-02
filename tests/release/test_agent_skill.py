@@ -118,6 +118,6 @@ def test_markdown_gates_include_the_distributable_skill():
     hook = next(hook for repo in config["repos"] for hook in repo["hooks"] if hook["id"] == "rumdl")
     assert hook["entry"].endswith(" docs notebooks skills src/evidential/skills")
     for path in (ROOT / "scripts/lint.sh", ROOT / "Makefile"):
-        commands = [line.strip() for line in path.read_text().splitlines() if "uvx rumdl " in line]
+        commands = [line.strip() for line in path.read_text().splitlines() if "uv run rumdl " in line]
         assert commands
         assert all(command.endswith(" docs notebooks skills src/evidential/skills") for command in commands)

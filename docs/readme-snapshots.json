@@ -12,7 +12,7 @@
     "notebooks/data/61_monthly_weather_2014_15.json": "1afd601c0c0ce215f2f8a8c69246da38e5f3dc42c2145d3579e5d789c3a54488",
     "notebooks/sample_data/needful_things/orders.parquet": "b373511b4f7a0547b704022b055655b6d3bafc2505a2a573292b206417fe3eb4",
     "notebooks/sql/50_europe_trade.sql": "c01857da122eb48c819aa14def0bcd4f6fb2e762ea987e55271c58f509746ea6",
-    "pyproject.toml": "5c5309aaf984ea66a9ac874af9d64c9888299dd0d4176d28641aca43af9ddada",
+    "pyproject.toml": "d4b9a026028c5cb2721e0e10e9258bf0f1497529e0bff52a17efe1bc881f79b3",
     "scripts/api_screenshots.py": "fc20185986fef70d946d64c8fc04b4a562a6e809c21a66f7437b5d6a176fd88f",
     "scripts/generate_readme.py": "c73291cbe9768b353851bbed9dbacfaa15e401a40f55a4e9d350ba77bed7fdae",
     "src/evidential/__init__.py": "326484508e65821bd030f3f009ca7fe3f1ceca8bfffec58644d2fa36e19b7f20",
@@ -56,7 +56,7 @@
     "src/evidential/static/table.css": "c0caf2b466ec35c565651edd73eab35b9c0fb3abcfbb9f04919f3fe1b7bcbd87",
     "src/evidential/static/table.js": "0a685c5b72fe6c612703c9f9d3550f13d19659a61792e9cc886a92f194672e8b",
     "src/evidential/table.py": "bc6119f7c4ae8526083fb4249ee62dc32c82f7a9526b493d04e2d1e880f73de1",
-    "uv.lock": "a9765a9880d18a664429527f13956b4f4e4b7100252f4cc84904eeb036be885f"
+    "uv.lock": "70e531c2ae41cdde42e64710955cb48ed1fbb80f12ed5f451651ade6d4a78b1f"
   },
   "images": {
     "docs/api/images/quickstart.png": {
@@ -82,7 +82,7 @@
     "docs/api/images/visualizations.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "visualizations",
-      "sha256": "d5e4b7564dfe244680a0c451a92d679ef2e11da18a213c3cc4107ea5bc8d2514"
+      "sha256": "5eed67dc4ea5d6d3416b97fe3459da13ad12c717986e43b93b141fc17024a793"
     },
     "docs/api/images/back-to-back.png": {
       "notebook": "notebooks/49_api_screenshots.py",
@@ -92,7 +92,7 @@
     "docs/api/images/styling.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "styling",
-      "sha256": "c1d8ae9a407d21aebadf57abdf343372ddbd76f1966f4bcbc5628569bc124694"
+      "sha256": "95b2d0eb40716ceeb55b7d05dd39dec0c3549eea6ed9d9d6aaf9eb85349e6394"
     },
     "docs/api/images/groups.png": {
       "notebook": "notebooks/49_api_screenshots.py",
@@ -107,7 +107,7 @@
     "docs/api/images/merged.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "merged",
-      "sha256": "a6c56739a040e08e11ab3021ce0db329a71f95b4c65d8c31fee55aad6853cc79"
+      "sha256": "98589735808ddf5985d73ae947c81d19293dd5ad29e140e662d42eb8a89433e3"
     },
     "docs/api/images/grouped-totals.png": {
       "notebook": "notebooks/49_api_screenshots.py",
@@ -117,22 +117,22 @@
     "docs/api/images/sales-by-year.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "sales_by_year",
-      "sha256": "375df2e454436626d0bb28e1212a9aa9b941754c91871dc2d230d70297f37472"
+      "sha256": "2d95a4378762bfb409091d3cdd6a6778d87d26191e4e35d527c96521fa259c6f"
     },
     "docs/api/images/prior-period-comparison.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "prior_comparison",
-      "sha256": "369df5df0864b1b2d1bad4f4e22acc8c951d3ee8252573b70852f8315f654503"
+      "sha256": "6ece543ab81d9b109dbb7cc7531efa82ac0c782c4a8c0c8c80245763f37b1ad9"
     },
     "docs/api/images/rules.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "rules",
-      "sha256": "2f39652d1530a3dbdc7a5ed85f0b84fc900bc31c70644d90481760f3f88195a9"
+      "sha256": "2377a9c7d14f5f214ade9e04bee556c4f1e517afc14d9157af3359b7f40d93c5"
     },
     "docs/api/images/top-items-by-sales.png": {
       "notebook": "notebooks/49_api_screenshots.py",
       "cell": "ad_hoc_query",
-      "sha256": "4223af26ae1741c374691985f9544d80f1324a10bb3d751819602ea96dd43a31"
+      "sha256": "e13b88983f3a33f5d6ae48db25879e4410b3f6e837e19e8771a79fbd8f8a07d2"
     },
     "docs/preview.png": {
       "notebook": "notebooks/49_api_screenshots.py",

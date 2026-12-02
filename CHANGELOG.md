@@ -20,8 +20,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Removed
 
 - **Breaking change.** Removed `comparison_table`, `grouped_table`,
-  `pivot_table`, and `query_table`. Prepare the result upstream and render it
-  with `EvidentialTable`.
+  `pivot_table`, `query_table`, and `simple_table`. Prepare the result upstream
+  and render it with `EvidentialTable`; `simple_table` callers can use
+  `EvidentialTable.from_duckdb(con, sql)`.
 - Removed the unused `pivot_bg` theme token.
 
 ### Migrating from the table builders

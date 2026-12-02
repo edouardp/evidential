@@ -62,7 +62,7 @@ if grep -q '<!-- Fill in release notes' CHANGELOG.md; then
     echo "Review the version and changelog edits before retrying." >&2
     exit 1
 fi
-uvx rumdl fmt CHANGELOG.md
+uv run rumdl fmt CHANGELOG.md
 
 git add -- pyproject.toml uv.lock CHANGELOG.md
 git commit -m "Release v$NEW"

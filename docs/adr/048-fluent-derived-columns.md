@@ -74,8 +74,8 @@ Also fixed while converting: `col.sparkline(...)` now routes `x` / `y` /
 
 ## More Information
 
-- `src/evidential/_column.py` (`merge`), `src/evidential/comparison.py`,
-  `src/evidential/_column_options.py`.
+- `src/evidential/_column.py` (`merge`), `src/evidential/_column_options.py`.
+- Historical implementation in [`src/evidential/comparison.py` at `332ddad`](https://github.com/edouardp/evidential/blob/332ddad9175ec449bdb051a42fe3989c63b24aec/src/evidential/comparison.py).
 - `tests/test_column_builder.py`, `notebooks/18_great_tables.py`,
   `notebooks/11_comparisons.py`.
 - Relates to [ADR-042](042-column-builder-and-settings.md),

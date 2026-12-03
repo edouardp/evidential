@@ -6,6 +6,9 @@ deciders: edouard
 
 # ADR-076: Sparkline Reference Origins
 
+Amended by [ADR-090](090-sparkline-y-color-encodings.md) for y-gradients, which
+take precedence over the signed default fills.
+
 ## Context and Problem Statement
 
 The WDI trade table needs a 20-year exports/imports area sparkline with green

@@ -6,6 +6,11 @@ deciders: edouard
 
 # ADR-045: The `col` Namespace Exposes Only Chain Entry Points
 
+Extended by [ADR-046](046-temporal-kinds-and-relative-time.md),
+[ADR-047](047-inference-preserving-column-specs.md) and
+[ADR-058](058-encoding-based-columns.md). See
+[`col.__all__`](../../src/evidential/col.py) for the current list.
+
 ## Context and Problem Statement
 
 `col` was the implementation module (`column.py`, later `_column.py`), so
@@ -34,9 +39,10 @@ Chosen option: "private implementation + thin public namespace".
 
 - `_column.py` (private) holds `Column`, `ColumnGroup`, `CURRENCY_CODES`, the
   helpers and the factory implementations.
-- `col.py` re-exports **only** the factory functions, so `dir(col)` is exactly
-  the kinds: `array, bar, boolean, chip, color, currency, date, delta, flag,
-  group, html, image, integer, link, logo, markdown, number, percent,
+- At the time of this decision, `col.py` re-exported **only** the factory functions.
+  The original `dir(col)` inventory was
+  `array, bar, boolean, chip, color, currency, date, delta, flag, group, html,
+  image, integer, link, logo, markdown, number, percent,
   sparkline, subcolumns, text, url`.
 - `Column`, `ColumnGroup` and `CURRENCY_CODES` are exported from the top-level
   `evidential` package instead, for type annotations and reference.

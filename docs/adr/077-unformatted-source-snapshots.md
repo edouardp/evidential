@@ -6,6 +6,9 @@ deciders: edouard
 
 # ADR-077: Unformatted Source Snapshots
 
+Amended by [ADR-103](103-retire-sql-table-builders.md) for SQL helper results.
+Inspect the upstream query result with `EvidentialTable.raw`.
+
 ## Context and Problem Statement
 
 Analysts need to inspect table data in Marimo's ordinary grid without number

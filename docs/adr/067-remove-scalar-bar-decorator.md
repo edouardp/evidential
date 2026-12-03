@@ -69,5 +69,8 @@ and executable documentation examples from reintroducing the old declaration.
 - Updates [ADR-066](066-consistent-public-api-preparation.md) and the
   compatibility clause of [ADR-058](058-encoding-based-columns.md).
 - [Public API](../api/API.md#consistent-option-names-and-updates).
-- `tests/test_api_consistency.py`, `tests/test_pivot.py`,
-  `tests/test_comparison.py`, `tests/release/test_documentation.py`.
+- `tests/test_api_consistency.py` covers scalar bar removal and mark composition.
+  See also `tests/release/test_documentation.py`.
+- Historical SQL tests at `332ddad`
+  ([`tests/test_pivot.py`](https://github.com/edouardp/evidential/blob/332ddad9175ec449bdb051a42fe3989c63b24aec/tests/test_pivot.py)
+  and [`tests/test_comparison.py`](https://github.com/edouardp/evidential/blob/332ddad9175ec449bdb051a42fe3989c63b24aec/tests/test_comparison.py)).

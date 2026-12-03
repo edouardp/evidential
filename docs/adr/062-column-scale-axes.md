@@ -88,8 +88,9 @@ col.bar("share").scale(domain=(0, 40), axis=True, gridlines=True, axis_position=
 
 - `src/evidential/marks.py` (`scale`),
   `src/evidential/configuration.py` (`ScaleSpec`),
-  `frontend/src/visualizations.js` (`marksDomain`, `niceTicks`, `renderMarks`),
-  `frontend/src/table.js` (`_renderAxisRow`), `frontend/src/table.css`.
+  `frontend/src/mark-scales.js` (`marksDomain`, `niceTicks`),
+  `frontend/src/visualizations.js` (`renderMarks`),
+  `frontend/src/table-body.js` (`renderAxisRow`), `frontend/src/table.css`.
 - `tests/test_marks.py`, `frontend/test_table.js`,
   `notebooks/41_column_scales.py`.
 - Extends [ADR-058](058-encoding-based-columns.md); implements the design

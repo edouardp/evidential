@@ -49,9 +49,11 @@ This is **body-cell** styling only; the header keeps its own weight.
 
 ## More Information
 
-- `src/evidential/_column.py` (`bold`, `italic`, `font_weight`, `font_style`),
+- `src/evidential/_text_style.py` (`TextStyle` methods `bold`, `italic`,
+  `font_weight`, `font_style`),
   `src/evidential/configuration.py`, `frontend/src/cells.js`,
   `frontend/src/headers.js`.
 - `frontend/test_table.js`, `tests/test_column_builder.py`,
   `notebooks/35_negatives.py`.
 - Relates to [ADR-042](042-column-builder-and-settings.md).
+- See [ADR-069](069-fluent-label-builder.md) for shared text styling.

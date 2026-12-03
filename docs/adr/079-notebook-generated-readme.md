@@ -6,6 +6,9 @@ deciders: edouard
 
 # ADR-079: Notebook-Generated README Examples
 
+Amended by [ADR-103](103-retire-sql-table-builders.md) for retired builder excerpts.
+See [ADR-081](081-notebook-layout-excerpts.md) for explicit full-call mode.
+
 ## Context and Problem Statement
 
 The README manually duplicates descriptions and column configurations from

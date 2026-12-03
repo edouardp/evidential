@@ -45,6 +45,6 @@ does not tint the spanner (matching the "projection column" look).
 
 ## More Information
 
-- `frontend/src/table.js` (`_renderHeader`, `_renderRow`)
+- `frontend/src/table.js` (`_renderHeader`), `frontend/src/cells.js` (`renderCell`)
 - `src/evidential/table.py` (`_resolve_column_groups`)
 - `notebooks/28_column_highlights.py`

@@ -62,7 +62,7 @@ rejected: polling is slower and re-runs cells that did not change.
 
 ## More Information
 
-- `frontend/src/table.js` (`_renderRow`, `render`), `src/evidential/table.py`
-  (`selected`)
+- `frontend/src/row-dom.js` (`renderDataRow`), `frontend/src/interactions.js`
+  (`bindRowSelection`), `src/evidential/table.py` (`selected`)
 - [Technical architecture §6.5](../technical-architecture.md)
 - `notebooks/29_row_selection.py`

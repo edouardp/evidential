@@ -6,6 +6,8 @@ deciders: edouard
 
 # ADR-026: Delta Indicator After the Value, Dash for Neutral
 
+Amended by [ADR-103](103-retire-sql-table-builders.md) for `measure_config`.
+
 ## Context and Problem Statement
 
 The delta (`viz="delta"`) put the ▲/▼ indicator *before* the value (`"▲ 12.0%"`),
@@ -57,5 +59,5 @@ Option 3 was rejected: the magnitude of a neutral change is still useful.
 ## More Information
 
 - [Technical architecture §6.2](../technical-architecture.md)
-- `frontend/src/table.js` (`_renderDelta`, `_neutralBounds`)
+- `frontend/src/visualizations.js` (`renderDelta`, `neutralBounds`)
 - `notebooks/11_comparisons.py`

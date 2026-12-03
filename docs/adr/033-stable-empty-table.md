@@ -54,6 +54,7 @@ have to build the empty shell themselves, and the page would still jump.
 
 ## More Information
 
-- `frontend/src/table.js` (`_emptyRowCount`, `_renderTable`, `_renderPlaceholderRow`)
+- `frontend/src/table.js` (`_emptyRowCount`), `frontend/src/table-body.js`
+  (`renderTable`, `renderPlaceholderRow`)
 - `frontend/src/table.css` (`.et-empty-body`)
 - `notebooks/29_row_selection.py`

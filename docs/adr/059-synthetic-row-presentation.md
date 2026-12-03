@@ -79,10 +79,11 @@ Chosen option: extend the existing row model rather than add a parallel one.
 
 ## More Information
 
-- `src/evidential/grouped.py` (`decorate_grouped_rows`),
-  `src/evidential/client.py` (`grouped_records`), `src/evidential/table.py`
+- `src/evidential/client.py` (`grouped_records` and its private helper
+  `_decorate_grouped_rows`), `src/evidential/table.py`
   (`section_row`), `src/evidential/configuration.py` (`TableOptions.row_lines`).
-- `frontend/src/table.js` (`_renderRow`, `_applyTheme`), `frontend/src/table.css`.
+- `frontend/src/row-dom.js` (`renderDataRow`), `frontend/src/table.js` (`_applyTheme`),
+  `frontend/src/table.css`.
 - `tests/test_client.py`, `tests/test_table.py`, `frontend/test_table.js`.
 - Extends [ADR-009](009-grouping-sets-for-grouped-totals.md) and
   [ADR-019](019-accordion-indentation.md); complements

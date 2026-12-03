@@ -65,8 +65,8 @@ or the column's type for sorting/export.
 
 ## More Information
 
-- `src/evidential/marks.py` (`points`), `src/evidential/_column.py`
-  (`Column.points`, `sparkline`, `boolean`),
+- `src/evidential/marks.py` (`MarkColumn.points` and the `col.points` factory),
+  `src/evidential/_column.py` (`sparkline`, `boolean`),
   `src/evidential/configuration.py` (`SparklineOptions`, `BooleanOptions`).
 - `frontend/src/visualizations.js` (`renderMarks`, `renderSparkline`),
   `frontend/src/cells.js`, `frontend/src/color.js`, `frontend/src/table.css`.
@@ -76,3 +76,5 @@ or the column's type for sorting/export.
 - Extends [ADR-058](058-encoding-based-columns.md) and
   [ADR-022](022-type-driven-column-defaults.md); implements specification
   §6.5 (V2).
+- See [ADR-076](076-sparkline-reference-origins.md) for nonzero signed origins
+  and [ADR-104](104-sparkline-observation-colors.md) for observation colour bindings.

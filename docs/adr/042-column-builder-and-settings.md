@@ -6,10 +6,13 @@ deciders: edouard
 
 # ADR-042: The `col` Column Builder and the `settings` Bundle
 
+Amended by [ADR-047](047-inference-preserving-column-specs.md) for untyped explicit columns.
+
 ## Context and Problem Statement
 
-The typed `TableOptions` / `ColumnOptions` (ADR-039's configuration module) made
-the option *keys* completable, but configuring still means writing nested dicts
+The typed `TableOptions` / `ColumnOptions` from
+[ADR-038](038-typed-configuration-validation.md) made the option *keys*
+completable, but configuring still means writing nested dicts
 by hand. Marimo's completion is driven by the Python language server, so the
 goal is an API whose shape the editor can enumerate as you type.
 

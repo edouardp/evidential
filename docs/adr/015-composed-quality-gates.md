@@ -6,6 +6,12 @@ deciders: edouard
 
 # ADR-015: Composed Quality Gates Mirrored in Pre-commit and a Script
 
+Amended by [ADR-078](078-local-release-validation.md) (local validation),
+[ADR-079](079-notebook-generated-readme.md) (`readme-check`) and
+[ADR-092](092-frontend-quality-and-browser-measurement.md) (ESLint and TypeScript).
+The decision below lists the original stages. See the current gate list in
+[`scripts/lint.sh`](../../scripts/lint.sh).
+
 ## Context and Problem Statement
 
 The project has Python, JavaScript, shell and Markdown. Quality checks must run

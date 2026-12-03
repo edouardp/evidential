@@ -6,6 +6,10 @@ deciders: edouard
 
 # ADR-052: The Centred (Diverging) Bar
 
+Amended by [ADR-067](067-remove-scalar-bar-decorator.md) for bar construction.
+Use `col.bar("growth", label=True, center=True)` to construct a centred bar mark.
+Raw column configurations can still set `bar_options.center`.
+
 ## Context and Problem Statement
 
 The bar view (ADR-020) fills from one edge: a rectangular bar behind the number,
@@ -53,7 +57,7 @@ so the line lines up with the topmost and bottommost bar.
 ## More Information
 
 - `frontend/src/visualizations.js` (`renderBar`), `frontend/src/table.css`,
-  `src/evidential/_column.py` (`bar`), `src/evidential/configuration.py`
+  `src/evidential/marks.py` (`bar`), `src/evidential/configuration.py`
   (`BarOptions`).
 - `frontend/test_table.js`.
 - Extends [ADR-020](020-bar-visualisation-geometry.md).

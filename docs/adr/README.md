@@ -43,7 +43,7 @@ dated, immutable record of the decisions behind them.
 | [022](022-type-driven-column-defaults.md) | Derive Default Column Format and Alignment from the Data Type | Accepted |
 | [023](023-duckdb-column-comments.md) | Surface DuckDB Column Comments as Header Descriptions | Accepted |
 | [024](024-arrow-field-metadata.md) | Read Arrow Field Metadata as Column Descriptions | Accepted |
-| [025](025-immediate-column-tooltip.md) | An Immediate Custom Tooltip for Column Descriptions | Accepted |
+| [025](025-immediate-column-tooltip.md) | An Immediate Custom Tooltip for Column Descriptions | Superseded by ADR-029 |
 | [026](026-delta-indicator-and-neutral-band.md) | Delta Indicator After the Value, Dash for Neutral | Accepted |
 | [027](027-sort-by-another-column.md) | Sort a Column by Another Column's Values | Accepted |
 | [028](028-dotted-column-name-groups.md) | Column Groups from Dotted Column Names | Accepted |

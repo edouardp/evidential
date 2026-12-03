@@ -58,7 +58,7 @@ grows the chip.
 
 ## More Information
 
-- [Technical architecture §6.4](../technical-architecture.md)
-- `frontend/src/table.js` (`_renderCell`), `frontend/src/color.js`
+- [Technical architecture §6.2](../technical-architecture.md#62-visualisations)
+- `frontend/src/cells.js` (`renderCell`), `frontend/src/color.js`
   (`calculateVizRanges`, `contrastTextColor`)
 - `notebooks/27_chips.py`

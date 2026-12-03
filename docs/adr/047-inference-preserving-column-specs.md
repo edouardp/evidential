@@ -66,7 +66,7 @@ format code) — the one column option that lacked a chain method.
 ## More Information
 
 - `src/evidential/_column.py` (`auto`), `src/evidential/table.py`
-  (`_with_inferred`).
+  (`_column_declaration` and its caller `_coerce_columns`).
 - `tests/test_column_builder.py`, `notebooks/08_column_options.py`.
 - Relates to [ADR-022](022-type-driven-column-defaults.md),
   [ADR-036](036-persistent-column-configuration.md) and

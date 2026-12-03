@@ -6,6 +6,9 @@ deciders: edouard
 
 # ADR-091: Explicit Runtime Boundary Contracts
 
+Amended by [ADR-103](103-retire-sql-table-builders.md) for the removed
+aggregate-expression and alias builders.
+
 ## Context and Problem Statement
 
 The repository review reproduced executable data URLs, shallow configuration

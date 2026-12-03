@@ -6,6 +6,9 @@ deciders: edouard
 
 # ADR-004: JSON Wire Format for Rows, Columns and Options
 
+Amended by [ADR-032](032-row-selection.md) (`selected`) and
+[ADR-064](064-display-only-row-layout.md) (`row_layout`).
+
 ## Context and Problem Statement
 
 anywidget transports state from Python to the browser as JSON. We must decide

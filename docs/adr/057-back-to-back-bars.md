@@ -6,6 +6,8 @@ deciders: edouard
 
 # ADR-057: Back-to-Back Bars — Direction and Benchmark Rules
 
+Amended by [ADR-067](067-remove-scalar-bar-decorator.md) for bar construction.
+
 ## Context and Problem Statement
 
 The centred bar (ADR-052) covers signed deviation: a zero line, the bar growing
@@ -59,10 +61,10 @@ at the outer edges of a back-to-back table.
 ## More Information
 
 - `frontend/src/visualizations.js` (`renderBar`, `referenceMarks`),
-  `frontend/src/table.css`, `src/evidential/_column.py` (`bar`),
+  `frontend/src/table.css`, `src/evidential/marks.py` (`col.bar` factory),
   `src/evidential/_column_options.py`, `src/evidential/configuration.py`
   (`BarOptions`).
 - `frontend/test_table.js`, `tests/test_column_builder.py`.
-- Demo: [`notebooks/34_centered_bars.py`](../../notebooks/34_centered_bars.py).
+- See [notebook 34](../../notebooks/34_centered_bars.py) for current bar direction and reference line examples.
 - Extends [ADR-020](020-bar-visualisation-geometry.md) and
   [ADR-052](052-centered-bar.md); uses [ADR-051](051-at-column-reference.md).

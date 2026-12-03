@@ -8,7 +8,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Documentation
 
-- Corrected stale references, missing supersession notes and the ADR-025 index status across the ADRs.
+- Corrected stale references, missing amendment and extension notes and the ADR-025 index status across the ADRs.
 
 ## 0.3.0 (2026-12-03)
 
